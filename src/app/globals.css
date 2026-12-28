@@ -804,3 +804,9 @@ main>.wrap:first-child>.grid:first-child{padding-top:0}
 /* one top gap on every page, and breathing room under each title */
 main>.wrap:first-child>section:first-child{padding-top:0}
 main>.wrap:first-child h1.head,main>.wrap:first-child section>h2.head{margin-bottom:18px}
+
+
+/* Homepage hero: keep the name prominent and the professional descriptor secondary. */
+.hero-title{display:flex;flex-direction:column;gap:10px;margin:0;font-family:"Bricolage Grotesque Variable",system-ui,sans-serif;letter-spacing:-.02em;text-wrap:balance}
+.hero-name{display:block;font-size:clamp(2.5rem,5.4vw,4.8rem);line-height:1.02;font-weight:750}
+.hero-subtitle{display:block;font-family:"Instrument Sans Variable",system-ui,sans-serif;font-size:clamp(1rem,1.8vw,1.3rem);line-height:1.4;font-weight:600;letter-spacing:0;opacity:.82}
