@@ -1,0 +1,104 @@
+/* Keyframes for the selectively-added Magic UI components. Defined as plain
+   CSS classes (not tailwind.config.js theme.extend entries) so they work
+   regardless of which files Tailwind's JIT scanner is configured to watch,
+   and so adding/removing a Magic UI component never touches the shared
+   Tailwind config. */
+
+@keyframes shimmer-slide {
+  to {
+    transform: translate(calc(100cqw - 100%), 0);
+  }
+}
+@keyframes spin-around {
+  0% {
+    transform: translateZ(0) rotate(0);
+  }
+  15%,
+  35% {
+    transform: translateZ(0) rotate(90deg);
+  }
+  65%,
+  85% {
+    transform: translateZ(0) rotate(270deg);
+  }
+  100% {
+    transform: translateZ(0) rotate(360deg);
+  }
+}
+.mu-animate-shimmer-slide {
+  animation: shimmer-slide var(--speed) ease-in-out infinite alternate;
+}
+.mu-animate-spin-around {
+  animation: spin-around calc(var(--speed) * 2) infinite linear;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-100% - var(--gap)));
+  }
+}
+@keyframes marquee-vertical {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(calc(-100% - var(--gap)));
+  }
+}
+.mu-animate-marquee {
+  animation: marquee var(--duration) infinite linear;
+}
+.mu-animate-marquee-vertical {
+  animation: marquee-vertical var(--duration) linear infinite;
+}
+
+/* Tasteful hover "shine" sweep for marketplace CTA buttons - CSS-only and
+   only animates on hover, so it costs nothing for the many cards at rest
+   in a grid. */
+.mu-shine {
+  position: relative;
+  overflow: hidden;
+}
+.mu-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgb(255 255 255 / 0.35) 50%,
+    transparent 80%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.6s ease;
+}
+.mu-shine:hover::after {
+  transform: translateX(120%);
+}
+
+@keyframes orbit-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .orbit-ring,
+  .orbit-ring > * > * {
+    animation: none !important;
+  }
+}
+
+@keyframes border-beam {
+  from { offset-distance: 0%; }
+  to { offset-distance: 100%; }
+}
+.mu-animate-border-beam {
+  offset-distance: 0%;
+  animation: border-beam var(--beam-duration, 10s) linear var(--beam-delay, 0s) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mu-animate-border-beam { animation: none; }
+}
