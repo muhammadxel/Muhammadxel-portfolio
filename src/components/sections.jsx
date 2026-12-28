@@ -363,7 +363,7 @@ export function About() {
   return (
     <Page icon={PiUserDuotone} title="About me">
       <div className="about">
-        <div className="rise photo"><img src="/muhammad.png" alt="Muhammad Selim Idris" /></div>
+        <div className="rise photo"><img src="/muhammad.webp" alt="Muhammad Selim Idris" /></div>
         <div className="rise"><div className="glass big">
           <h2>Muhammad Selim Idris</h2>
           <p className="text-muted">I am a Data Engineer and Agentic AI builder with an academic background in Statistics. My interests sit at the intersection of data infrastructure and intelligent agents, where reliable pipelines and AI systems work together to solve practical problems.</p>
