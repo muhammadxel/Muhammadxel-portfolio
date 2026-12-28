@@ -1,0 +1,4 @@
+@import "../components/magicui/magicui.css";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
