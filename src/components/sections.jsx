@@ -530,15 +530,33 @@ const certificates = [
 export function Resume() {
   return (
     <Page icon={PiReadCvLogoDuotone} title="Resume">
-      <div className="rise"><div className="glass big teaser">
-        <p className="text-muted">View or download my current CV directly from this website.</p>
-        <div className="flex flex-wrap gap-3">
-          <a className="cta small" href="/muhammad-selim-idris-cv.pdf" target="_blank" rel="noopener noreferrer"><PiReadCvLogoDuotone aria-hidden="true" />Open CV</a>
-          <a className="cta small" href="/muhammad-selim-idris-cv.pdf" download="Muhammad-Selim-Idris-CV.pdf"><I_PiDownloadSimpleDuotone aria-hidden="true" />Download CV</a>
+      <div className="rise">
+        <div className="glass big teaser">
+          <p className="text-muted">
+            View or download my current CV to explore my professional background, technical skills, education and experience.
+          </p>
+
+          <div className="flex flex-wrap gap-3">
+            <a
+              className="cta small"
+              href="/muhammad-selim-idris-cv.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <PiReadCvLogoDuotone aria-hidden="true" />
+              Open CV
+            </a>
+
+            <a
+              className="cta small"
+              href="/muhammad-selim-idris-cv.pdf"
+              download="Muhammad-Selim-Idris-CV.pdf"
+            >
+              <I_PiDownloadSimpleDuotone aria-hidden="true" />
+              Download CV
+            </a>
+          </div>
         </div>
-      </div></div>
-      <div className="rise mt-6">
-        <iframe title="Muhammad Selim Idris CV" src="/muhammad-selim-idris-cv.pdf" style={{ width: "100%", minHeight: "78vh", border: 0, borderRadius: "16px", background: "#fff" }} />
       </div>
     </Page>
   );
